@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Profil - Myriam</title>
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <h1>Myriam</h1>
+        <button id="menu-btn" class="hamburger">☰</button>
+        <nav id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="category.html">Catégories</a>
+            <a href="search.html">Recherche</a>
+            <a href="inscription.html">Inscription</a>
+            <a href="connexion.html">Connexion</a>
+        </nav>
+    </header>
+
+    <!-- CONTENU -->
+    <main class="profile-page">
+
+        <section class="user-info">
+            <h2>👤 Mon Profil</h2>
+            <p><strong>Nom :</strong> <span id="user-name"></span></p>
+            <p><strong>Email :</strong> <span id="user-email"></span></p>
+            <button id="logout-btn">Se déconnecter</button>
+        </section>
+
+        <section class="user-favorites">
+            <h2>⭐ Mes Favoris</h2>
+            <div id="favorite-videos" class="grid"></div>
+        </section>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Menu hamburger
+            const menuBtn = document.getElementById("menu-btn");
+            const navLinks = document.getElementById("nav-links");
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("show");
+                });
+            }
+
+            // Vérifier utilisateur connecté
+            const user = getCurrentUser();
+            if (!user) {
+                alert("Connectez-vous pour voir votre profil !");
+                window.location.href = "connexion.html";
+                return;
+            }
+
+            // Afficher infos utilisateur
+            document.getElementById("user-name").textContent = user.name;
+            document.getElementById("user-email").textContent = user.email;
+
+            // Déconnexion
+            document.getElementById("logout-btn").addEventListener("click", () => {
+                logout();
+            });
+
+            // Afficher favoris
+            const favContainer = document.getElementById("favorite-videos");
+            const favIds = getFavorites();
+            const favVideos = videos.filter(v => favIds.includes(v.id));
+
+            displayVideos(favVideos, "favorite-videos");
+
+        });
+    </script>
+
+</body>
+
+</html>

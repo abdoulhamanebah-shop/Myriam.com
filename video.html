@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vidéo - Myriam</title>
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER avec hamburger ================= -->
+    <header class="topbar">
+        <h1>Myriam</h1>
+
+        <!-- bouton hamburger -->
+        <button id="menu-btn" class="hamburger">☰</button>
+
+        <nav id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="category.html">Catégories</a>
+            <a href="search.html">Recherche</a>
+            <a href="profile.html">Profil</a>
+            <a href="connexion.html">Connexion</a>
+        </nav>
+    </header>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <main class="video-page">
+
+        <div class="video-container">
+            <video id="single-video" controls></video>
+
+            <div class="video-info">
+                <h2 id="video-title"></h2>
+                <p id="video-desc"></p>
+                <p class="views">👁 <span id="view-count">0</span> vues</p>
+                <button id="fav-btn">⭐ Ajouter aux favoris</button>
+            </div>
+        </div>
+
+        <section class="comment-section">
+            <h3>💬 Commentaires</h3>
+
+            <form id="comment-form" class="comment-form">
+                <textarea id="comment-text" placeholder="Écris ton commentaire..." required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+
+            <div id="comments-list"></div>
+        </section>
+
+    </main>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Récupère l'id de la vidéo depuis l'URL
+            const videoId = parseInt(new URLSearchParams(window.location.search).get("id"));
+            const video = videos.find(v => v.id === videoId);
+
+            if (!video) {
+                alert("Vidéo introuvable !");
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Charger la vidéo et ses infos
+            document.getElementById("single-video").src = video.src;
+            document.getElementById("video-title").textContent = video.title;
+            document.getElementById("video-desc").textContent = video.description;
+
+            // Compteur de vues
+            const viewsKey = "views_" + videoId;
+            let views = parseInt(localStorage.getItem(viewsKey)) || 0;
+            views++;
+            localStorage.setItem(viewsKey, views);
+            document.getElementById("view-count").textContent = views;
+
+            // Ajouter aux favoris
+            const favBtn = document.getElementById("fav-btn");
+            favBtn.addEventListener("click", () => addFavorite(videoId));
+
+            // Commentaires
+            loadComments(videoId);
+            const commentForm = document.getElementById("comment-form");
+            commentForm.addEventListener("submit", e => {
+                e.preventDefault();
+                const text = document.getElementById("comment-text").value.trim();
+                if (text) {
+                    addComment(videoId, text);
+                    document.getElementById("comment-text").value = "";
+                }
+            });
+
+            // Menu hamburger
+            const menuBtn = document.getElementById("menu-btn");
+            const navLinks = document.getElementById("nav-links");
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("show");
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

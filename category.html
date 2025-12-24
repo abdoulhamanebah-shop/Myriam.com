@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Catégories - Myriam</title>
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <h1>Myriam</h1>
+        <button id="menu-btn" class="hamburger">☰</button>
+        <nav id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="category.html">Catégories</a>
+            <a href="search.html">Recherche</a>
+            <a href="profile.html">Profil</a>
+            <a href="connexion.html">Connexion</a>
+        </nav>
+    </header>
+
+    <!-- CONTENU -->
+    <main class="category-page">
+
+        <h2>📂 Catégories</h2>
+
+        <div class="category-buttons">
+            <button class="category-btn" data-cat="Quran">Quran</button>
+            <button class="category-btn" data-cat="Hadith">Hadith</button>
+            <button class="category-btn" data-cat="Fiqh">Fiqh</button>
+            <button class="category-btn" data-cat="Histoire">Histoire</button>
+            <button class="category-btn" data-cat="All">Toutes</button>
+        </div>
+
+        <div id="video-list" class="grid"></div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Menu hamburger
+            const menuBtn = document.getElementById("menu-btn");
+            const navLinks = document.getElementById("nav-links");
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("show");
+                });
+            }
+
+            // Affiche toutes les vidéos au départ
+            displayVideos(videos, "video-list");
+
+            // Boutons catégories
+            const buttons = document.querySelectorAll(".category-btn");
+            buttons.forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const cat = btn.dataset.cat;
+                    if (cat === "All") {
+                        displayVideos(videos, "video-list");
+                    } else {
+                        const filtered = videos.filter(v => v.category === cat);
+                        displayVideos(filtered, "video-list");
+                    }
+                });
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

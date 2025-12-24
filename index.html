@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Myriam - Accueil</title>
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body>
+
+    <!-- ================= HEADER avec hamburger ================= -->
+    <header class="topbar">
+        <h1>Myriam</h1>
+
+        <!-- bouton hamburger -->
+        <button id="menu-btn" class="hamburger">☰</button>
+
+        <nav id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="category.html">Catégories</a>
+            <a href="search.html">Recherche</a>
+            <a href="profile.html">Profil</a>
+            <a href="connexion.html">Connexion</a>
+
+        </nav>
+    </header>
+
+
+
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <main>
+        <section class="search-bar">
+            <input type="text" id="search-input" placeholder="Rechercher une vidéo...">
+        </section>
+
+        <section id="video-list" class="grid"></section>
+    </main>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Affiche toutes les vidéos
+            displayVideos(videos, "video-list");
+
+            // Recherche
+            const input = document.getElementById("search-input");
+            input.addEventListener("input", e => {
+                const value = e.target.value.toLowerCase();
+                const filtered = videos.filter(v => v.title.toLowerCase().includes(value));
+                displayVideos(filtered, "video-list");
+            });
+
+            // Menu hamburger
+            const menuBtn = document.getElementById("menu-btn");
+            const navLinks = document.getElementById("nav-links");
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("show");
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

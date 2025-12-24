@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recherche - Myriam</title>
+    <link rel="stylesheet" href="style-premium.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <h1>Myriam</h1>
+        <button id="menu-btn" class="hamburger">☰</button>
+        <nav id="nav-links">
+            <a href="index.html">Accueil</a>
+            <a href="category.html">Catégories</a>
+            <a href="search.html">Recherche</a>
+            <a href="profile.html">Profil</a>
+            <a href="connexion.html">Connexion</a>
+        </nav>
+    </header>
+
+    <!-- CONTENU -->
+    <main class="search-page">
+
+        <h2>🔍 Recherche</h2>
+        <input type="text" id="search-input" placeholder="Rechercher une vidéo...">
+        <div id="video-list" class="grid"></div>
+
+    </main>
+
+    <!-- SCRIPTS -->
+    <script src="main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Menu hamburger
+            const menuBtn = document.getElementById("menu-btn");
+            const navLinks = document.getElementById("nav-links");
+            if (menuBtn && navLinks) {
+                menuBtn.addEventListener("click", () => {
+                    navLinks.classList.toggle("show");
+                });
+            }
+
+            // Affiche toutes les vidéos au départ
+            displayVideos(videos, "video-list");
+
+            // Recherche instantanée
+            const input = document.getElementById("search-input");
+            input.addEventListener("input", e => {
+                const value = e.target.value.toLowerCase();
+                const filtered = videos.filter(v => v.title.toLowerCase().includes(value));
+                displayVideos(filtered, "video-list");
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>
